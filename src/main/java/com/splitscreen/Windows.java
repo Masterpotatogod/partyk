@@ -10,10 +10,10 @@ public final class Windows {
     private static final int TITLE_BAR = 32;
 
     public static void leaveFullscreen(Minecraft minecraft) {
-        if (minecraft.getWindow().isFullscreen()) {
-            minecraft.getWindow().toggleFullScreen();
-        }
+        // Does nothing if the window is not fullscreen.
+        SDLVideo.SDL_SetWindowFullscreen(minecraft.getWindow().handle(), false);
     }
+    
 
     /** @param second false for the keyboard player (left/top), true for the controller player */
     public static void place(Minecraft minecraft, boolean second, boolean topBottom) {
