@@ -2,7 +2,8 @@ package com.splitscreen;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.core.ClientAsset;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.PlayerModelType;
@@ -18,6 +19,7 @@ public final class Skins {
     private static final Identifier ID = Identifier.fromNamespaceAndPath("splitscreen", "guest_skin");
     private static String loadedPath;
     private static boolean loadedOk;
+    private static TextureResources texture;
 
     public static PlayerSkin apply(String playerName, PlayerSkin original) {
         String guestName = Guest.ACTIVE ? Guest.NAME : Host.guestName();
@@ -45,8 +47,10 @@ public final class Skins {
                 SplitscreenClient.LOGGER.warn("Skin must be a 64x64 PNG: {}", path);
                 return false;
             }
-            Minecraft.getInstance().getTextureManager()
-                    .register(ID, new DynamicTexture(() -> "splitscreen guest skin", image));
+            TextureResources previous = texture;
+            texture = TextureResources.from2dImage(() -> "splitscreen guest skin", image);
+            Minecraft.getInstance().getTextureManager().registerProvider(ID, new ExternalTextureProvider(texture));
+            if (previous != null) previous.close();
             loadedOk = true;
         } catch (IOException | RuntimeException e) {
             SplitscreenClient.LOGGER.warn("Could not load skin {}", path, e);
