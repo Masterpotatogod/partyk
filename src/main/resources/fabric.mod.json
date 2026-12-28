@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "splitscreen",
+  "version": "${version}",
+  "name": "Couch Splitscreen",
+  "description": "Two player local co-op: one on keyboard and mouse, one on a controller.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.splitscreen.SplitscreenClient"]
+  },
+  "mixins": ["splitscreen.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

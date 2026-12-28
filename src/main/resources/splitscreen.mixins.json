@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.splitscreen.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AbstractClientPlayerMixin",
+    "KeyMappingAccessor",
+    "LoginMixin",
+    "MinecraftMixin",
+    "MouseHandlerAccessor",
+    "MouseHandlerMixin",
+    "PlayerInfoMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
